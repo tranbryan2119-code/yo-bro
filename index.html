@@ -1,1 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Proxy Interface (bryann.T)</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    form { margin-bottom: 20px; }
+    input[type="text"] { width: 300px; padding: 8px; }
+    button { padding: 8px 16px; cursor: pointer; }
+    .result { margin-top: 20px; border: 1px solid #ddd; padding: 15px; }
+  </style>
+</head>
+<body>
+  <h2>🔍 Search via bryann.T Proxy</h2>
+  <form id="proxyForm">
+    <input type="text" id="searchQuery" placeholder="Enter your search query...">
+    <button type="submit">Search</button>
+  </form>
+  
+  <div class="result" id="searchResult">
+    <!-- Results will appear here -->
+  </div>
 
+  <script>
+    // JavaScript is required for dynamic interaction, but this is the HTML shell
+    document.getElementById("proxyForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const query = document.getElementById("searchQuery").value;
+      
+      // Redirect to a proxy endpoint (replace with your proxy URL)
+      // Example: Fetch from "https://api.bryann.t/?q=QUERY"
+      fetch(`https://api.bryann.t/?q=${encodeURIComponent(query)}`)
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("searchResult").innerHTML = data;
+        })
+        .catch(err => {
+          document.getElementById("searchResult").innerHTML = "❌ Error: " + err.message;
+        });
+    });
+  </script>
+</body>
+</html>
